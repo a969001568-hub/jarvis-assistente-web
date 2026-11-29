@@ -14,6 +14,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiCodeReviewRouteImport } from './routes/api/code-review'
 import { Route as ApiNewsRouteImport } from './routes/api/news'
+import { Route as ApiRuntimeRouteImport } from './routes/api/runtime'
 import { Route as ApiSpeechRouteImport } from './routes/api/speech'
 import { Route as ApiOauthGoogleReturnRouteImport } from './routes/api/oauth/google/return'
 
@@ -42,6 +43,11 @@ const ApiNewsRoute = ApiNewsRouteImport.update({
   path: '/api/news',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRuntimeRoute = ApiRuntimeRouteImport.update({
+  id: '/api/runtime',
+  path: '/api/runtime',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiSpeechRoute = ApiSpeechRouteImport.update({
   id: '/api/speech',
   path: '/api/speech',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/api/chat': typeof ApiChatRoute
   '/api/code-review': typeof ApiCodeReviewRoute
   '/api/news': typeof ApiNewsRoute
+  '/api/runtime': typeof ApiRuntimeRoute
   '/api/speech': typeof ApiSpeechRoute
   '/api/oauth/google/return': typeof ApiOauthGoogleReturnRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/api/chat': typeof ApiChatRoute
   '/api/code-review': typeof ApiCodeReviewRoute
   '/api/news': typeof ApiNewsRoute
+  '/api/runtime': typeof ApiRuntimeRoute
   '/api/speech': typeof ApiSpeechRoute
   '/api/oauth/google/return': typeof ApiOauthGoogleReturnRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/api/chat': typeof ApiChatRoute
   '/api/code-review': typeof ApiCodeReviewRoute
   '/api/news': typeof ApiNewsRoute
+  '/api/runtime': typeof ApiRuntimeRoute
   '/api/speech': typeof ApiSpeechRoute
   '/api/oauth/google/return': typeof ApiOauthGoogleReturnRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/code-review'
     | '/api/news'
+    | '/api/runtime'
     | '/api/speech'
     | '/api/oauth/google/return'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/code-review'
     | '/api/news'
+    | '/api/runtime'
     | '/api/speech'
     | '/api/oauth/google/return'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/api/chat'
     | '/api/code-review'
     | '/api/news'
+    | '/api/runtime'
     | '/api/speech'
     | '/api/oauth/google/return'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   ApiChatRoute: typeof ApiChatRoute
   ApiCodeReviewRoute: typeof ApiCodeReviewRoute
   ApiNewsRoute: typeof ApiNewsRoute
+  ApiRuntimeRoute: typeof ApiRuntimeRoute
   ApiSpeechRoute: typeof ApiSpeechRoute
   ApiOauthGoogleReturnRoute: typeof ApiOauthGoogleReturnRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiNewsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/runtime': {
+      id: '/api/runtime'
+      path: '/api/runtime'
+      fullPath: '/api/runtime'
+      preLoaderRoute: typeof ApiRuntimeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/speech': {
       id: '/api/speech'
       path: '/api/speech'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiChatRoute: ApiChatRoute,
   ApiCodeReviewRoute: ApiCodeReviewRoute,
   ApiNewsRoute: ApiNewsRoute,
+  ApiRuntimeRoute: ApiRuntimeRoute,
   ApiSpeechRoute: ApiSpeechRoute,
   ApiOauthGoogleReturnRoute: ApiOauthGoogleReturnRoute,
 }

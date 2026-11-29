@@ -9,7 +9,7 @@ export function toBase64(bytes: Uint8Array): string {
   return btoa(bin);
 }
 
-export async function elevenLabsSpeech(text: string, signal: AbortSignal): Promise<Response | null> {
+export async function elevenLabsSpeech(text: string, signal: AbortSignal, rate = VOICE_PROFILE.rate): Promise<Response | null> {
   const key = process.env["ELEVENLABS_API_KEY"];
   if (!key) return null;
   const upstream = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${JARVIS_VOICE_ID}/stream?output_format=pcm_24000`, {
@@ -20,7 +20,7 @@ export async function elevenLabsSpeech(text: string, signal: AbortSignal): Promi
       text,
       model_id: "eleven_multilingual_v2",
       language_code: "pt",
-      voice_settings: { stability: VOICE_PROFILE.stability, similarity_boost: VOICE_PROFILE.similarity, style: VOICE_PROFILE.style, use_speaker_boost: true, speed: VOICE_PROFILE.rate },
+      voice_settings: { stability: VOICE_PROFILE.stability, similarity_boost: VOICE_PROFILE.similarity, style: VOICE_PROFILE.style, use_speaker_boost: true, speed: rate },
     }),
   });
   if (!upstream.ok || !upstream.body) {

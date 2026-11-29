@@ -7,15 +7,19 @@ export const Route = createFileRoute("/api/speech")({
     handlers: {
       POST: async ({ request }) => {
         let text = "";
+        let rate = 1;
         try {
-          text = String((await request.json()).text ?? "").trim().slice(0, 2400);
+          const body = await request.json();
+          text = String(body.text ?? "").trim().slice(0, 2400);
+          const { clampVoiceRate } = await import("@/lib/jarvis-updates");
+          rate = clampVoiceRate(body.rate);
         } catch {}
         if (!text) return Response.json({ error: "Texto vazio." }, { status: 400 });
         // Preferred voice: ElevenLabs stock British butler-like voice, re-framed
         // as the same SSE PCM events the browser player already understands.
         if (process.env["ELEVENLABS_API_KEY"]) {
           const { elevenLabsSpeech } = await import("@/lib/elevenlabs-speech.server");
-          const voice = await elevenLabsSpeech(text, request.signal).catch(() => null);
+          const voice = await elevenLabsSpeech(text, request.signal, rate).catch(() => null);
           if (voice) return voice;
         }
         const apiKey = process.env["LOVABLE_API_KEY"];

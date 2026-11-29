@@ -55,3 +55,13 @@
 @keyframes neural-scan { from { transform: translateY(-70px); } to { transform: translateY(70px); } }
 @media (max-width:700px) { .jarvis-shell:is([data-mode=develop],[data-mode=briefing]) .core-orbit { width: 320px; }.jarvis-shell:is([data-mode=develop],[data-mode=briefing]) .reactor { width: 280px; height: 280px; }.briefing-topics { top: 147px; gap: 16px; }.briefing-topics > span { font-size: 12px; } }
 @media (prefers-reduced-motion:reduce) { .jarvis-shell:is([data-mode=develop],[data-mode=briefing]) .core-stage::after { animation: none; }.jarvis-shell:is([data-mode=develop],[data-mode=briefing]) .core-experience, .jarvis-shell:is([data-mode=develop],[data-mode=briefing]) .r3, .jarvis-shell:is([data-mode=develop],[data-mode=briefing]) .r4, .briefing-topics > span { animation: none; } }
+
+.update-center { flex-shrink: 0; border-top: 1px solid var(--border); margin-top: 18px; padding-top: 14px; overflow-wrap: anywhere; }
+.update-center .code-review { border-top: 0; margin-top: 8px; padding-top: 0; }
+.update-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px; background: var(--widget-surface); }
+.update-card[data-installed=true] { border-color: var(--primary); }
+.core-stage { background: radial-gradient(circle at 50% 42%, var(--glow), transparent 38%), linear-gradient(var(--grid-line) 1px, transparent 1px) center / 44px 44px, linear-gradient(90deg,var(--grid-line) 1px, transparent 1px) center / 44px 44px; }
+.radar-sweep { position: absolute; inset: 6%; border-radius: 50%; pointer-events: none; background: conic-gradient(from 0deg, transparent 0 300deg, var(--glow) 360deg); mask: radial-gradient(circle, transparent 58%, var(--foreground) 59%); animation: spin 6s linear infinite; opacity: .55; }
+.hud-chip { position: absolute; font-family: var(--font-display); font-size: 9px; color: var(--primary); border: 1px solid var(--border); background: var(--background); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+.chip-tl { top: 14%; left: -8%; } .chip-tr { top: 14%; right: -8%; } .chip-bl { bottom: 14%; left: -8%; } .chip-br { bottom: 14%; right: -8%; }
+@media (max-width:700px) { .chip-tl, .chip-bl { left: 0; } .chip-tr, .chip-br { right: 0; } }

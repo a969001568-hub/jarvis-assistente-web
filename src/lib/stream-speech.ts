@@ -11,7 +11,7 @@ export function decodePCM(pending: Uint8Array, incoming: Uint8Array) {
   return { samples, pending: bytes.slice(usable) };
 }
 
-export async function streamSpeech(endpoint: string, text: string, signal?: AbortSignal, onPlaybackStart?: () => void): Promise<void> {
+export async function streamSpeech(endpoint: string, text: string, signal?: AbortSignal, onPlaybackStart?: () => void, rate = 1): Promise<void> {
   signal?.throwIfAborted();
   const context = new AudioContext({ sampleRate: 24000 });
   const sources = new Set<AudioBufferSourceNode>();
@@ -32,7 +32,7 @@ export async function streamSpeech(endpoint: string, text: string, signal?: Abor
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, rate }),
       signal: controller.signal,
     });
     if (!response.ok || !response.body) throw new Error(`TTS failed: ${response.status} ${await response.text()}`);
@@ -66,7 +66,8 @@ export async function streamSpeech(endpoint: string, text: string, signal?: Abor
           };
         });
         // Device startup can clip audio scheduled exactly at currentTime.
-        playhead = Math.max(playhead, context.currentTime + 0.05);
+        // Buffer slightly on the first chunk so later network jitter never opens gaps.
+        playhead = Math.max(playhead, context.currentTime + (playhead === 0 ? 0.25 : 0.02));
         source.start(playhead);
         if (captionTimer === undefined) captionTimer = setTimeout(() => onPlaybackStart?.(), Math.max(0, (playhead - context.currentTime) * 1000) + 160);
         playhead += buffer.duration;

@@ -15,6 +15,13 @@
       "when": 1795523861323,
       "tag": "0001_jarvis_owner_approved_updates",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795967302296,
+      "tag": "0002_jarvis_runtime_server_only",
+      "breakpoints": true
     }
   ]
 }

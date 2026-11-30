@@ -26,3 +26,5 @@
 
 - Source improvement uses an explicit JSON source-only snapshot refreshed with scripts/refresh-source-copy.py after code edits and deterministic compatible edits, downloaded only after review approval; live code is never written or deployed by the app.
 - Voice tuning lives in one browser-safe profile shared by browser playback and server speech to keep reviewed changes consistent.
+- Runtime presentation settings live in a server-only table read via /api/runtime; installs/rollbacks go through an admin-checked database function, and the admin role is granted only by a trigger for the verified owner email, never from client state.
+- Spoken answers are synthesized as one continuous stream (no sentence splitting) to avoid audible gaps between requests.

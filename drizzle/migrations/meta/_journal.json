@@ -22,6 +22,13 @@
       "when": 1795967302296,
       "tag": "0002_jarvis_runtime_server_only",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796061059970,
+      "tag": "0003_jarvis_personal_workspace",
+      "breakpoints": true
     }
   ]
 }

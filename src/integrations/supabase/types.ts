@@ -122,6 +122,27 @@ export type Database = {
         }
         Relationships: []
       }
+      jarvis_workspaces: {
+        Row: {
+          revision: number
+          settings: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          revision?: number
+          settings?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          revision?: number
+          settings?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

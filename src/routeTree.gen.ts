@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as InvestimentosRouteImport } from './routes/investimentos'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiCodeReviewRouteImport } from './routes/api/code-review'
 import { Route as ApiNewsRouteImport } from './routes/api/news'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InvestimentosRoute = InvestimentosRouteImport.update({
+  id: '/investimentos',
+  path: '/investimentos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -62,6 +68,7 @@ const ApiOauthGoogleReturnRoute = ApiOauthGoogleReturnRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/investimentos': typeof InvestimentosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/code-review': typeof ApiCodeReviewRoute
   '/api/news': typeof ApiNewsRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/investimentos': typeof InvestimentosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/code-review': typeof ApiCodeReviewRoute
   '/api/news': typeof ApiNewsRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/investimentos': typeof InvestimentosRoute
   '/api/chat': typeof ApiChatRoute
   '/api/code-review': typeof ApiCodeReviewRoute
   '/api/news': typeof ApiNewsRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/investimentos'
     | '/api/chat'
     | '/api/code-review'
     | '/api/news'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/investimentos'
     | '/api/chat'
     | '/api/code-review'
     | '/api/news'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/auth'
+    | '/investimentos'
     | '/api/chat'
     | '/api/code-review'
     | '/api/news'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
+  InvestimentosRoute: typeof InvestimentosRoute
   ApiChatRoute: typeof ApiChatRoute
   ApiCodeReviewRoute: typeof ApiCodeReviewRoute
   ApiNewsRoute: typeof ApiNewsRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investimentos': {
+      id: '/investimentos'
+      path: '/investimentos'
+      fullPath: '/investimentos'
+      preLoaderRoute: typeof InvestimentosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
+  InvestimentosRoute: InvestimentosRoute,
   ApiChatRoute: ApiChatRoute,
   ApiCodeReviewRoute: ApiCodeReviewRoute,
   ApiNewsRoute: ApiNewsRoute,

@@ -7,7 +7,13 @@ export const loadWorkspace = createServerFn({ method: "GET" }).middleware([requi
   const { data, error } = await context.supabase.from("jarvis_workspaces").select("settings,revision").eq("user_id", context.userId).maybeSingle();
   if (error) throw new Error("Não foi possível carregar seu espaço pessoal.");
   const parsed = workspaceSchema.safeParse(data?.settings);
-  return { settings: parsed.success ? parsed.data : DEFAULT_WORKSPACE, revision: data?.revision ?? 0 };
+  const settings = parsed.success ? parsed.data : structuredClone(DEFAULT_WORKSPACE);
+  if (!data) {
+    const { data: owner, error: ownerError } = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (ownerError) throw new Error("Não foi possível verificar suas preferências iniciais.");
+    if (owner) settings.watchlist = ["juh_mmaynart", "dayli.maju", "ditras.novo", "arthur_rodio", "be.agopian"];
+  }
+  return { settings, revision: data?.revision ?? 0 };
 });
 export const saveWorkspace = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => z.object({ settings: workspaceSchema, revision: z.number().int().nonnegative() }).strict().parse(input))

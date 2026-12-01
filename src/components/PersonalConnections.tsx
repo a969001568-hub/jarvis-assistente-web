@@ -8,10 +8,10 @@ import {lovable} from '@/integrations/lovable';
 import {supabase} from '@/integrations/supabase/client';
 import {googleSignInOptions} from '@/lib/google-auth';
 import {connectionStatus,startPersonalConnection,finishPersonalConnection,readPersonalData} from '@/lib/personal.functions';
-import {Mail,HardDrive,FileText,LogIn,LogOut,RefreshCw,ArrowUpRight} from 'lucide-react';
-type ConnectorId='google_mail'|'google_drive'|'google_docs';
+import {Mail,HardDrive,FileText,LogIn,LogOut,RefreshCw,ArrowUpRight,CalendarDays} from 'lucide-react';
+type ConnectorId='google_mail'|'google_drive'|'google_docs'|'google_calendar';
 type Row={id:string;title:string;detail:string;text:string;url:string};
-const services=[{id:'google_mail' as const,name:'Gmail',Icon:Mail},{id:'google_drive' as const,name:'Google Drive',Icon:HardDrive},{id:'google_docs' as const,name:'Google Docs',Icon:FileText}];
+const services=[{id:'google_calendar' as const,name:'Google Agenda',Icon:CalendarDays},{id:'google_mail' as const,name:'Gmail',Icon:Mail},{id:'google_drive' as const,name:'Google Drive',Icon:HardDrive},{id:'google_docs' as const,name:'Google Docs',Icon:FileText}];
 export function PersonalConnections(){
  const {user,ready,error:authError}=useJarvisAuth(); const [connected,setConnected]=useState<string[]>([]); const [busy,setBusy]=useState(''); const [notice,setNotice]=useState(''); const [rows,setRows]=useState<Row[]>([]); const [documentUrl,setDocumentUrl]=useState('');
  const status=useServerFn(connectionStatus);const start=useServerFn(startPersonalConnection);const finish=useServerFn(finishPersonalConnection);const read=useServerFn(readPersonalData); const navigate=useNavigate();const router=useRouter();const queryClient=useQueryClient();

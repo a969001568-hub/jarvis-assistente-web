@@ -5,8 +5,8 @@
 - [ ] Add opt-in screen capture, explicit frame analysis and reviewed allowlisted layout changes; waits for plan approval and working AI access.
 - [ ] Add personal Calendar and important Gmail widgets plus editable routines; waits for plan approval and individual Google authorization.
 - [ ] Verify supported WhatsApp/Instagram access before implementing private feeds or notifications; no per-user connector listed, service setup unresolved.
-- [ ] Add economy sources and transparent investment scenarios including configurable Nubank boxes; waits for plan approval, product-term verification and user's first bank.
-- [ ] Obtain Instagram @ list for requested watchlist; waits for user response and verified provider support.
+- [ ] Add economy sources and transparent investment scenarios; user selected Nubank for the first example, including normal/Turbo boxes with configurable product terms.
+- [x] Receive requested Instagram watchlist: juh_mmaynart, dayli.maju, ditras.novo, arthur_rodio, be.agopian; make it available only to the authorized owner, not other users. Automatic monitoring still needs verified provider support.
 
 - [x] Remove the preset Google email; unit-tested account-neutral selection and verified authenticated Gmail consent opens at Google. External Google app publishing/verification remains owner-controlled.
 - [x] Present daily reports with the full-width cinematic animation and politics, basketball and weather indicators; verified simulated voice command and desktop/narrow layouts without live AI calls. Reel contents could not be visually verified.

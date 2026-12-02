@@ -65,3 +65,41 @@
 .hud-chip { position: absolute; font-family: var(--font-display); font-size: 9px; color: var(--primary); border: 1px solid var(--border); background: var(--background); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
 .chip-tl { top: 14%; left: -8%; } .chip-tr { top: 14%; right: -8%; } .chip-bl { bottom: 14%; left: -8%; } .chip-br { bottom: 14%; right: -8%; }
 @media (max-width:700px) { .chip-tl, .chip-bl { left: 0; } .chip-tr, .chip-br { right: 0; } }
+.personal-workspace { border-top: 1px solid var(--border); padding: 32px 0 48px; }
+.workspace-toolbar, .investment-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.workspace-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; min-height: 80px; }
+.workspace-rail { display: grid; gap: 14px; min-height: 100px; }
+.workspace-tile { background: var(--widget-surface); border: 1px solid var(--border); border-radius: 8px; min-width: 0; padding: 16px; overflow-wrap: anywhere; }
+.workspace-tile[data-size=wide] { grid-column: span 2; }
+.workspace-rail .workspace-tile[data-size=wide] { grid-column: auto; }
+.workspace-tile[data-dragging=true] { outline: 2px solid var(--primary); opacity: .65; }
+.tile-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; margin-bottom: 12px; }
+.tile-tools { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.tile-tools button, .tile-heading button { width: 30px; height: 30px; }
+.tile-grip { touch-action: none; cursor: grab; }
+.tile-content { min-height: 120px; }
+.tile-content .widget { border: 0; background: transparent; padding: 0; border-radius: 0; }
+.tile-content .news-feed { margin-top: 0; }
+.widget-catalog { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; }
+.widget-empty { min-height: 140px; display: grid; justify-items: start; align-content: center; gap: 12px; font-size: 14px; }
+.routine-item { display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.routine-item input { accent-color: var(--primary); width: 16px; height: 16px; }
+.personal-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.personal-workspace input:not([type=checkbox]), .personal-workspace select, .simulation-inputs input, .simulation-inputs select { border: 1px solid var(--border); border-radius: 4px; background: var(--background); color: var(--foreground); padding: 8px 10px; width: 100%; min-width: 0; font-size: 15px; }
+.screen-review { border-top: 1px solid var(--border); margin-top: 32px; padding-top: 24px; }
+.screen-preview { display: block; width: min(100%,800px); max-height: 430px; object-fit: contain; margin-top: 16px; border: 1px solid var(--border); background: var(--background); }
+.layout-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; padding: 18px 0; }
+.external-browser { margin-top: 32px; border-top: 1px solid var(--border); padding-top: 20px; }
+.browser-address { display: flex; align-items: center; gap: 6px; margin-top: 12px; }
+.browser-address input { flex: 1; }
+.external-browser iframe { display: block; width: 100%; height: 650px; border: 1px solid var(--border); background: var(--card); }
+.investment-page { max-width: 1280px; margin: 0 auto; padding: 32px; }
+.investment-simulator { margin-top: 32px; }
+.simulation-layout { display: grid; grid-template-columns: 270px minmax(0,1fr); gap: 48px; }
+.simulation-inputs { display: grid; align-content: start; gap: 14px; }
+.investment-total { padding: 24px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.investment-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; padding: 24px 0; }
+.investment-chart { width: 100%; height: 280px; margin: 24px 0; }
+@media (min-width:701px) { .workspace { min-height: calc(100dvh - 150px); } }
+@media (max-width:1000px) { .workspace-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .simulation-layout { gap: 24px; grid-template-columns: 230px minmax(0,1fr); } }
+@media (max-width:700px) { .workspace-grid { grid-template-columns: minmax(0,1fr); } .workspace-tile[data-size=wide] { grid-column: auto; } .simulation-layout { grid-template-columns: minmax(0,1fr); } .simulation-inputs { grid-template-columns: repeat(2,minmax(0,1fr)); } .investment-page { padding: 24px 16px; } .external-browser iframe { height: 480px; } }

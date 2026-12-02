@@ -1,4 +1,4 @@
-export type CalendarDate = { date?: string; dateTime?: string; timeZone?: string };
+export type CalendarDate = { date?: string | undefined; dateTime?: string | undefined; timeZone?: string | undefined };
 export function calendarRange(start: CalendarDate, end: CalendarDate) {
   if (start.date && end.date) {
     const display = (date: string) => date.split("-").reverse().join("/");

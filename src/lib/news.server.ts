@@ -4,6 +4,7 @@ export const NEWS_FEEDS:Record<string,{url:string;source:string}[]>={
  Política:[{url:'https://g1.globo.com/rss/g1/politica',source:'G1'},{url:'https://agenciabrasil.ebc.com.br/rss/politica/feed.xml',source:'Agência Brasil'}],
  Futebol:[{url:'https://ge.globo.com/rss/ge/futebol',source:'ge'}],
  Basquete:[{url:'https://ge.globo.com/rss/ge/basquete',source:'ge'}],
+ Economia:[{url:'https://g1.globo.com/rss/g1/economia',source:'G1 Economia'},{url:'https://agenciabrasil.ebc.com.br/rss/economia/feed.xml',source:'Agência Brasil'}],
 };
 const decode=(s:string)=>s.replace(/<!\[CDATA\[|\]\]>/g,'').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
 export function parseNews(xml:string,source:string,category:string):NewsItem[]{return (xml.match(/<item\b[^>]*>[\s\S]*?<\/item>/g)??[]).flatMap((item)=>{const get=(tag:string)=>decode(item.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`))?.[1]??'');const title=get('title');const url=get('link');const date=new Date(get('pubDate'));if(!title||!/^https?:\/\//.test(url))return [];return [{title,url,source,publishedAt:Number.isNaN(date.getTime())?null:date.toISOString(),category,snippet:get('description').slice(0,400)}];});}

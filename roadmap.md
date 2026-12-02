@@ -1,4 +1,5 @@
 # JARVIS reconstruction
+- [ ] Resolve the selected stale login-unavailable notice without blocking a new Google consent attempt; Cloud health confirmed.
 ## Customizable intelligence workspace — awaiting plan approval
 - [x] Re-check reported jarvis_runtime exposure: RLS enabled, no policies, anon/authenticated SELECT denied, server access retained; no schema change needed.
 - [ ] Add movable, resizable widgets with user-selected sidebar pins and a scrollable workspace; waits for plan approval.

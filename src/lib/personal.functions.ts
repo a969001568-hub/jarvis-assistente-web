@@ -39,15 +39,15 @@ export const readPersonalData = createServerFn({method:'POST'}).middleware([requ
   return {rows:(events.items ?? []).filter((e)=>e.status!=='cancelled').map((e)=>({id:e.id,title:e.summary ?? 'Compromisso',detail:calendarRange(e.start,e.end),text:e.location ?? '',url:e.htmlLink ?? ''}))};
  }
  if(data.connectorId==='google_mail') {
-  const query=data.importantOnly ? 'in:inbox is:important' : 'in:inbox';
+  const {gmailInboxQuery,gmailHeaders}=await import('./google-connectors.server');
+  const query=gmailInboxQuery(Boolean(data.importantOnly));
   const list=z.object({messages:z.array(z.object({id:z.string()})).optional()}).parse(await googleCall(apiKey,key,data.connectorId,`/gmail/v1/users/me/messages?maxResults=5&q=${encodeURIComponent(query)}`));
   // Only five visible rows. Metadata only; never mark emails read automatically.
   const ids=(list.messages ?? []).slice(0,5).map((m)=>m.id);if(!ids.length)return {rows:[]};
   const {gmailMetadataBatch}=await import('./google-connectors.server');
   const rows=(await gmailMetadataBatch(apiKey,key,ids)).map((raw:unknown)=>{
    const mail=z.object({id:z.string(),snippet:z.string().optional(),payload:z.object({headers:z.array(z.object({name:z.string(),value:z.string()})).optional()}).optional()}).parse(raw);
-   const header=(name:string)=>mail.payload?.headers?.find((h)=>h.name.toLowerCase()===name.toLowerCase())?.value ?? '';
-   return {id:mail.id,title:header('Subject'),detail:header('From'),text:header('Date'),url:`https://mail.google.com/mail/u/0/#inbox/${mail.id}`};
+   return {id:mail.id,...gmailHeaders(mail.payload?.headers ?? []),url:`https://mail.google.com/mail/u/0/#inbox/${mail.id}`};
   }); return {rows};
  }
  if(data.connectorId==='google_drive') {const list=await googleCall(apiKey,key,data.connectorId,'/drive/v3/files?pageSize=10&orderBy=modifiedTime%20desc&fields=files(id,name,mimeType,webViewLink)&q=trashed%3Dfalse');return {rows:(list.files ?? []).map((f:{id:string;name:string;mimeType:string;webViewLink?:string})=>({id:f.id,title:f.name,detail:f.mimeType,text:'',url:f.webViewLink ?? ''}))};}

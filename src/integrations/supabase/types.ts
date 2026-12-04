@@ -22,6 +22,7 @@ export type Database = {
           status: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           message?: string
           paused?: boolean
@@ -47,6 +48,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           connection_key_ciphertext: string
           connector_id: string
@@ -69,22 +71,29 @@ export type Database = {
         Row: {
           focus_layout: boolean
           id: boolean
+          record_id: string
           revision: number
           updated_at: string
+          user_id: string | null
           voice_rate: number
         }
+        ComputedFields: never
         Insert: {
           focus_layout?: boolean
           id?: boolean
+          record_id?: string
           revision?: number
           updated_at?: string
+          user_id?: string | null
           voice_rate?: number
         }
         Update: {
           focus_layout?: boolean
           id?: boolean
+          record_id?: string
           revision?: number
           updated_at?: string
+          user_id?: string | null
           voice_rate?: number
         }
         Relationships: []
@@ -100,6 +109,7 @@ export type Database = {
           revision: number
           rolled_back: boolean
         }
+        ComputedFields: never
         Insert: {
           actor_id: string
           before_focus: boolean
@@ -125,19 +135,20 @@ export type Database = {
       jarvis_workspaces: {
         Row: {
           revision: number
-          settings: Json
+          settings: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           revision?: number
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
           revision?: number
-          settings?: Json
+          settings?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -149,6 +160,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]

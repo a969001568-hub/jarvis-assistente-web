@@ -162,11 +162,11 @@ function Jarvis() {
     };
     try {
       let personalContext = "";
-      const personalId = /gmail|e-?mails?|caixa de entrada/i.test(content) ? "google_mail" as const : /drive|meus arquivos/i.test(content) ? "google_drive" as const : /docs.google.com|google docs|meu documento/i.test(content) ? "google_docs" as const : null;
+      const personalId = /gmail|e-?mails?|caixa de entrada/i.test(content) ? "google_mail" as const : /drive|meus arquivos/i.test(content) ? "google_drive" as const : /docs.google.com|google docs|meu documento/i.test(content) ? "google_docs" as const : /agenda|meus compromissos|próximos compromissos/i.test(content) ? "google_calendar" as const : null;
       if (personalId) {
         if (!user) throw new Error("Entre com Google e conecte sua conta antes de ler dados pessoais.");
         const documentId = content.match(/docs\.google\.com\/document\/d\/([\w-]+)/)?.[1];
-        const result = await readPersonal({data:{connectorId:personalId,...(documentId ? {documentId} : {})}});
+        const result = await readPersonal({data:{connectorId:personalId,...(personalId === "google_mail" ? {importantOnly: /importantes/i.test(content)} : {}),...(documentId ? {documentId} : {})}});
         personalContext = JSON.stringify(result.rows).slice(0,14000);
       }
       const recent = history.slice(-60);

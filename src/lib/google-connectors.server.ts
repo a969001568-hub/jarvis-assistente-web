@@ -5,6 +5,11 @@ export const CONNECTOR_SCOPES: Record<string, string[]> = {
  google_drive: ['https://www.googleapis.com/auth/userinfo.email','https://www.googleapis.com/auth/drive.readonly'],
  google_docs: ['https://www.googleapis.com/auth/userinfo.email','https://www.googleapis.com/auth/documents.readonly'],
 };
+export function gmailInboxQuery(importantOnly: boolean) { return importantOnly ? 'in:inbox is:important' : 'in:inbox'; }
+export function gmailHeaders(headers: {name:string;value:string}[]) {
+ const header=(name:string)=>headers.find((h)=>h.name.toLowerCase()===name.toLowerCase())?.value ?? '';
+ return {title:header('Subject'),detail:header('From'),text:header('Date')};
+}
 function cryptoKey(raw: string) { const key = Buffer.from(raw,'base64'); if (key.length !== 32) throw new Error('Configuração de segurança inválida.'); return key; }
 export function encryptKey(plaintext: string, secret: string) { const iv=randomBytes(12); const cipher=createCipheriv('aes-256-gcm',cryptoKey(secret),iv); const data=Buffer.concat([cipher.update(plaintext,'utf8'),cipher.final()]); return Buffer.concat([iv,cipher.getAuthTag(),data]).toString('base64'); }
 export function decryptKey(value: string, secret: string) { const data=Buffer.from(value,'base64'); const decipher=createDecipheriv('aes-256-gcm',cryptoKey(secret),data.subarray(0,12)); decipher.setAuthTag(data.subarray(12,28)); return Buffer.concat([decipher.update(data.subarray(28)),decipher.final()]).toString('utf8'); }

@@ -1,4 +1,8 @@
 # JARVIS reconstruction
+- [ ] Address comment e9629f53-c9b8-4429-8d70-669a4c41cfaf: Google login and personal app connections; reply with validation.
+- [ ] Verify restored Google login configuration and Calendar/Gmail consent; refresh widgets after authorization.
+- [ ] Add owner-isolated runtime records while preserving protected global defaults; test anonymous and cross-user access.
+- [ ] Review widgets and investment simulator visually and run their principal flows.
 - [x] Resolve stale login-unavailable handling: missing sessions are signed out, late initial errors cannot overwrite sign-in, and Google retry is not blocked. Authenticated owner session and usable login controls verified.
 ## Customizable intelligence workspace — implemented and verified where access permits
 - [x] Re-check reported jarvis_runtime exposure: RLS enabled, no policies, anon/authenticated SELECT denied, server access retained; no schema change needed.
